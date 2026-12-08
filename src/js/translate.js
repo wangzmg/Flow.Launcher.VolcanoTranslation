@@ -6,6 +6,7 @@
 import { config } from "../config/config.js";
 import { message } from "../common/message.js";
 import { translate as translateApi } from "./translate-service.js";
+import { detectDefaultTargetLang } from "./language-detect.js";
 
 /**
  * 调用火山引擎翻译API获取翻译结果
@@ -54,9 +55,10 @@ async function callTranslationAPI(text) {
     let targetLang = detectedLang || config.dest;
 
     if (!targetLang) {
-      // 如果仍然没有目标语言，根据文本内容判断
-      const hasChinese = /[\u4e00-\u9fa5]/.test(cleanedText);
-      targetLang = hasChinese ? "en" : "zh";
+      // 如果仍然没有目标语言，根据文本的文字脚本判断
+      // 含汉字的日语/韩语会先被识别为日语/韩语并译为中文，
+      // 不会再被误判为中文而译成英文
+      targetLang = detectDefaultTargetLang(cleanedText);
     }
 
     // 调用翻译API - 传递已处理好的所有参数

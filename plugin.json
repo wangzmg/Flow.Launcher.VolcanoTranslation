@@ -4,9 +4,9 @@
   "Name": "Volcano Translation",
   "Description": "A translation plugin using VolcEngine Translation API",
   "Author": "wangzmg",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Language": "javascript",
   "Website": "https://github.com/wangzmg/Flow.Launcher.VolcanoTranslation",
   "ExecuteFileName": "./src/main.js",
   "IcoPath": "src/assets/images/app.png"
-} 
+}
